@@ -43,7 +43,7 @@ nav a{color:var(--ink);border-bottom:1px solid var(--line)}
 .ghost{display:inline-block;position:relative;background:var(--tag);color:rgba(61,56,43,.42);font-family:"M PLUS Rounded 1c","M PLUS 1",var(--f-body);font-weight:300;padding:0 10px 1px 6px;margin-left:2px;border-radius:1px;line-height:1.65;font-size:1.12rem}
 .ghost::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 6px 6px;border-color:transparent transparent #FFFFFF var(--tag-fold)}
 .cand-wrap{margin-top:8px;padding-left:3.6em}
-.cand-box{display:inline-block;min-width:250px;background:var(--box);border-radius:4px;padding:0 16px 10px 0;position:relative}
+.cand-box{display:inline-block;width:320px;max-width:100%;background:var(--box);border-radius:4px;padding:0 16px 10px 0;position:relative}
 .lamps{display:flex;gap:3px;padding-left:14px;height:10px;margin-bottom:6px}
 .lamp{width:5px;height:9px;border-radius:0 0 3px 3px;background:var(--lamp-off);border:1px solid var(--lamp-off-b);border-top:none}
 .lamp.lit{background:var(--lamp-on);border-color:var(--lamp-on-b)}
@@ -215,8 +215,7 @@ const STATES = [
     cands: [
       ["ベージュの箱", ""],
       ["べーじゅの箱", ""],
-      ["ベージュの函", ""],
-      ["ベージュの匣", ""]
+      ["ベージュの函", ""]
     ],
     desc: "<strong>箱とランプ</strong>：枠線も番号も置かない。現在ページだけが白く灯り、選ばれた候補だけを太字にする。"
   }

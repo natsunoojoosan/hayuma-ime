@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "auto_launch": true,
+  "endpoints": [
+    "http://127.0.0.1:18090"
+  ],
+  "launch_port": 18090,
+  "server_exe": "models/nagamochi/llama-server.exe",
+  "model_path": "models/nagamochi/model-Q5_K_M.gguf",
+  "extra_args": [
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-t",
+    "8",
+    "-fa",
+    "on"
+  ],
+  "enable_context_conversion": true,
+  "enable_pred_rerank": true,
+  "min_yomi_len_conv": 2,
+  "debounce_ms": 200,
+  "timeout_ms": 900,
+  "prefer_kana_dialect": true,
+  "max_ctx_chars": 100,
+  "history_max_chars": 1500,
+  "history_trim_target": 1000,
+  "history_keep_corr_chars": 250
+}

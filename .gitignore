@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts & binaries
+*.dll
+*.exe
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# Local models & dictionaries (not bundled)
+app/models/
+app/dicts/*.db
+app/dicts/*.bin
+app/dicts/*.tsv
+app/dicts/raw/
+
+# Runtime / user data
+*.log
+*.jsonl
+*.bak*
+app/chaski_v7_history.json
+app/learn_log.jsonl
+app/learn_purge.tsv
+app/chaski_phrases.tsv
+app/chaski_zenz.json

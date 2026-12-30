@@ -1513,6 +1513,8 @@ class NativeBackend(ConversionBackend):
             self._cand_focus = 0
             self._zenz_hint_text = zenz_hint
             self._pre_zenz_segments = None
+            self._light_cands_yomi = ""
+            self._light_cands = []
             self._segments = self._viterbi_decode(self._cur_yomi, bos_rid=bos_rid, zenz_hint=zenz_hint, pinned_map=pinned_map)
             return self._make_output(consumed=True)
 
@@ -1837,6 +1839,52 @@ class NativeBackend(ConversionBackend):
             self._zenz_hint_text = ""
             return self._make_output(consumed=True)
 
+    def set_light_cands(self, yomi: str, cands: List[str]) -> None:
+        """軽量神経モデル（Setsuna / Diphylleia）が返した上位候補を保持する（変換候補窓のみで補完し、予測枠には混ぜない）。"""
+        with self._lock:
+            self._light_cands_yomi = _to_hiragana(yomi or "")
+            self._light_cands = [c for c in (cands or [])[:5] if isinstance(c, str) and c]
+
+    def _merge_light_cands(self, f: int, e: int) -> None:
+        lc = getattr(self, "_light_cands", None)
+        if not lc or not self._segments or f < 0 or e > len(self._segments) or f >= e:
+            return
+        unit_yomi = "".join(sg_.key for sg_ in self._segments[f:e])
+        if not unit_yomi or unit_yomi != getattr(self, "_light_cands_yomi", ""):
+            return
+        cur = list(self._seg_cands)
+        have = {c.value for c in cur}
+        lid0 = self._segments[f].lid
+        rid_last = self._segments[e - 1].rid
+        extras = []
+        for w in lc:
+            if w in have:
+                continue
+            have.add(w)
+            pth = [(unit_yomi, w, lid0, rid_last)] if self._ub is not None else None
+            extras.append(Candidate(index=0, value=w, cand_id=0, key=unit_yomi, description="", lid=lid0, rid=rid_last, path=pth))
+            if len(extras) >= 3:
+                break
+        if not extras:
+            return
+        shown = self._unit_surface()
+        ins_at = next((i + 1 for i, c in enumerate(cur) if c.value == shown), 1)
+        ins_at = min(ins_at, len(cur))
+        merged = cur[:ins_at] + extras + cur[ins_at:]
+        self._seg_cands = [
+            Candidate(
+                index=i_,
+                value=c.value,
+                cand_id=i_,
+                key=c.key,
+                description=c.description,
+                lid=c.lid,
+                rid=c.rid,
+                path=getattr(c, "path", None),
+            )
+            for i_, c in enumerate(merged)
+        ]
+
     def _refresh_focus_cands(self, pinned_word: Optional[str] = None) -> None:
         if not self._segments:
             self._seg_cands = []
@@ -1865,6 +1913,10 @@ class NativeBackend(ConversionBackend):
                 self._merge_alt_readings(prev_rid, next_lid)
             except Exception:
                 pass
+        try:
+            self._merge_light_cands(f, e)
+        except Exception:
+            pass
         # 見えている表記が候補の何番目か。次に押すと、見えている表記は飛ばして、その次になる。
         shown = self._unit_surface()
         self._cand_focus = next((i for i, c in enumerate(self._seg_cands) if c.value == shown), 0)

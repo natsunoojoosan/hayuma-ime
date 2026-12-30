@@ -23,7 +23,8 @@ Windows（TSF）向けの日本語ライブ変換 IME です。
 - `app/chaski_brain.py` — ライブ変換・確定・候補管理・軽量/重量切替の中核。
 - `app/fusion.py`, `app/chaski_pred.py` — ライブ変換と予測変換の統合・候補合成・予測学習。
 - `app/zenz_client.py` — ローカル `llama-server` 向けクライアント（ヒステリシス履歴トリム・訂正ペア保持・ループバック限定接続）。
-- `app/shunti_client.py`, `app/shunti/shunti_server.cpp` — 軽量神経モデル用ローカルブリッジ。
+- `app/setsuna_client.py` — 軽量神経モデル（`setsuna-engine` + `Diphylleia-v1.1-flash`）向けローカルクライアント。
+- `app/shunti_client.py`, `app/shunti/shunti_server.cpp` — 従来の軽量神経モデル用ローカルブリッジ（フォールバック互換）。
 - `app/chaski_tray.pyw`, `app/chaski_settings.py` — 常駐トレイと設定画面。
 - `app/chaski_style.json`, `app/chaski_nagamochi.json`, `app/chaski_keymap.json` — 見た目・重量モデル・キー設定。
 - `docs/はゆま_見た目の世界観_2026-12-14.md` — 見た目の設計思想。
@@ -33,7 +34,7 @@ Windows（TSF）向けの日本語ライブ変換 IME です。
 辞書と学習は使う人ごとの特徴を形づくる部分であり、IME 本体には最低限の仕組みだけを置いた方が汎用性があるという考えから、以下のデータ・モデルは同梱していません。実際にビルドして動かす場合は、各自の用途に合うものを別途用意してください。
 
 - 辞書データベース・連接コスト表（`app/dicts/`）
-- 軽量モデル本体およびモデルデータ（`app/models/shunti/`）
+- 軽量モデル本体およびモデルデータ（`app/models/setsuna/` / `app/models/shunti/`）
 - 重量神経モデル（GGUF）および `llama-server.exe`（`app/models/nagamochi/`）
 
 ## セキュリティ上の注意

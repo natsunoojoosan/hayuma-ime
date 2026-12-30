@@ -32,6 +32,7 @@ from chaski_pred import (
 )
 from zenz_client import ZenzClient, make_neural_client
 from shunti_client import ShuntiClient   # R-203
+from setsuna_client import SetsunaClient
 import chaski_slowprobe as _sp   # R-205: 打鍵の遅れの内訳の記録（時間と件数だけ）
 import fusion as _fusion
 from chaski_pred import PredCandidate as _PredCandidate
@@ -1476,7 +1477,9 @@ class ChaskiBrainV10:
         try:
             if self.shunti_on:
                 if self.shunti is None:
-                    self.shunti = ShuntiClient(log=lambda k, m: self.diag.write(k, m))
+                    log_fn = lambda k, m: self.diag.write(k, m)
+                    sc = SetsunaClient(log=log_fn)
+                    self.shunti = sc if sc.files_ok() else ShuntiClient(log=log_fn)
                 self.shunti.start_async()
             elif self.shunti is not None:
                 self.shunti.close()
@@ -1571,6 +1574,9 @@ class ChaskiBrainV10:
             return out   # 漢字や記号を含む読み（交ぜ書き・数字など）は、shunti に渡さない（仮名だけ）
         try:
             text = sc.convert(yomi, left_ctx=(self._effective_left_ctx(s) or "")[-60:], timeout_ms=self.shunti_timeout_ms)
+            lcands = getattr(sc, "last_cands", None)
+            if lcands:
+                self.backend.set_light_cands(yomi, lcands)
             if not text or text == "".join(g.value for g in (out.segments or [])):
                 return out
             if self.shunti_particle_gap > 0:

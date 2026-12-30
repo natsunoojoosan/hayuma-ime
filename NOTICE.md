@@ -2,6 +2,10 @@
 
 This repository includes files or design references derived from the following third-party projects:
 
+## setsuna-engine / Diphylleia-v1.1-flash (MIT / Apache-2.0)
+- `app/setsuna_client.py` interfaces with `setsuna-engine` (`https://github.com/esehehelp/setsuna-ime`, MIT License) and `Diphylleia-v1.1-flash` (Apache-2.0) via local stdio JSONL.
+- Neither the `setsuna-engine` binary nor the model weights are bundled in this repository.
+
 ## shunti_engine (MIT License)
 - `app/shunti/shunti_server.cpp` interfaces with `shunti_engine` (MIT License, Copyright (c) 2026 shuntilettuce).
 - Full license text: `app/shunti/LICENSE_shunti_engine_MIT.txt`.

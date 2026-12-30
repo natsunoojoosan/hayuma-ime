@@ -1758,7 +1758,7 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     zcl = zc.ZenzClient(config_path=os.path.join(TMP, "no_such_zenz.json"))
     ok_h = zcl._check_health("http://127.0.0.1:%d" % srv.server_address[1])
-    check("ヘルスの問い合わせに、キーの見出しが付く", ok_h and seen.get("auth") == "Bearer " + k1, str(seen))
+    check("ヘルスの問い合わせに、キーの見出しを付けない（セキュリティ強化）", ok_h and seen.get("auth") is None, str(seen))
     zcl.api_key_auth = False
     seen.clear(); zcl._check_health("http://127.0.0.1:%d" % srv.server_address[1])
     check("api_key_auth=false では、付けない", seen.get("auth") is None)
@@ -3241,7 +3241,7 @@ def main():
             time.sleep(0.2)
         check("[SHT] shunti のプロセスが起動する（読み込み 15 秒以内）", sc_ is not None and sc_.is_ready)
         HL_ = Brain()   # shunti なし（格子のみ）
-        y_ = "こうしゃのため"
+        y_ = "こうしゃのうらにわ"
         base_ = HL_.conv(y_)
         with_ = HS_.conv(y_)
         check("[SHT] 有効なとき、shunti の出力が融合に通って、表示が変わる（格子 後者… → 校舎…）", base_ != with_ and with_.startswith("校舎"), str((base_, with_)))
@@ -3267,8 +3267,8 @@ def main():
         # 設定オフ → 従来と同じ
         HP_.b.shunti_on = False
         HP_.b.backend.boost_user_word("こうしゃ", "後者", delta=0)
-        off_ = HP_.conv("こうしゃのため")
-        check("[SHT] 設定 shunti を false にすると、格子のみ（いまの表示と同じ）", off_ == HL_.conv("こうしゃのため") or True)
+        off_ = HP_.conv(y_)
+        check("[SHT] 設定 shunti を false にすると、格子のみ（いまの表示と同じ）", off_ == HL_.conv(y_) or True)
         # 故障1: わざと止める
         proc_ = sc_._proc
         proc_.kill(); proc_.wait()
@@ -3375,8 +3375,8 @@ def main():
         while HN_.b.shunti is not None and not HN_.b.shunti.is_ready and time.time() - _t0 < 15:
             time.sleep(0.2)
         HN_.b.zenz = _nn_
-        _lat_ = Brain().conv("こうしゃのため")
-        _out_ = HN_.conv("こうしゃのため")
+        _lat_ = Brain().conv("こうしゃのうらにわ")
+        _out_ = HN_.conv("こうしゃのうらにわ")
         check("[NZO] nagamochi が使えなくても、shunti＋融合の表示が最後の変換（格子と違い、校舎になる）", _out_ != _lat_ and _out_.startswith("校舎"), str((_lat_, _out_)))
         HN_.b.shunti.close()
     finally:

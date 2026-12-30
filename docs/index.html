@@ -14,29 +14,55 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-header{padding:72px 0 48px}
-h1{font-family:var(--f-display);font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:.16em;margin:0 0 12px;font-weight:800}
+header{padding:64px 0 36px}
+h1{font-family:var(--f-display);font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:.16em;margin:0 0 10px;font-weight:800}
 .sub{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.08em;color:var(--muted);margin:0}
-section{padding:48px 0;border-top:1px solid var(--line)}
+section{padding:44px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--f-display);font-size:1.5rem;letter-spacing:.06em;margin:0 0 18px}
-h3{font-size:1.05rem;margin:28px 0 8px}
+h3{font-size:1.05rem;margin:26px 0 8px}
 p{margin:0 0 14px;max-width:40em}
 ul{margin:0 0 14px;padding-left:1.4em;max-width:40em}
 li{margin:4px 0}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
 a:hover{border-bottom-color:var(--accent)}
-nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem;margin-top:28px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem;margin-top:24px}
 nav a{color:var(--ink);border-bottom:1px solid var(--line)}
+
+/* 実物の模型 */
+.stage{background:#FFFFFF;border:1px solid var(--line);border-radius:4px;padding:28px 28px 34px;max-width:780px}
+.stage-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid #ECECE8}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+.modes button{font:inherit;font-size:.86rem;padding:4px 12px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:3px;cursor:pointer}
+.modes button.on{background:var(--box);color:var(--ink);font-weight:700;border-color:#BDBDB8}
+.stage-meta{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+.badge-mode{display:inline-block;padding:1px 7px;background:var(--box);color:var(--ink);font-weight:700;border-radius:2px;font-size:.82rem}
+.editor{font-size:1.22rem;line-height:2;letter-spacing:.02em;color:#222;min-height:2.4em}
+.ctx{color:#444}
+.comp{border-bottom:2px solid #8f8f8f;padding-bottom:1px}
+.caret{display:inline-block;width:1.5px;height:1.15em;background:#222;vertical-align:-.18em;margin:0 1px}
+.ghost{display:inline-block;position:relative;background:var(--tag);color:rgba(61,56,43,.42);font-family:"M PLUS Rounded 1c","M PLUS 1",var(--f-body);font-weight:300;padding:0 10px 1px 6px;margin-left:2px;border-radius:1px;line-height:1.65;font-size:1.12rem}
+.ghost::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 6px 6px;border-color:transparent transparent #FFFFFF var(--tag-fold)}
+.cand-wrap{margin-top:8px;padding-left:3.6em}
+.cand-box{display:inline-block;min-width:250px;background:var(--box);border-radius:4px;padding:0 16px 10px 0;position:relative}
+.lamps{display:flex;gap:3px;padding-left:14px;height:10px;margin-bottom:6px}
+.lamp{width:5px;height:9px;border-radius:0 0 3px 3px;background:var(--lamp-off);border:1px solid var(--lamp-off-b);border-top:none}
+.lamp.lit{background:var(--lamp-on);border-color:var(--lamp-on-b)}
+.cand-row{display:flex;align-items:center;padding:3px 0 3px 14px;font-family:"BIZ UDPGothic","BIZ UDGothic",var(--f-body);font-size:.98rem;font-weight:400;color:#686868;position:relative;cursor:pointer}
+.cand-row:hover{background:#DCDCDC}
+.cand-row.sel{color:#686868;font-weight:700}
+.cand-row.sel::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:3px;background:rgba(138,138,138,.67)}
+.cand-origin{margin-left:auto;padding-left:18px;font-size:.75rem;color:#888;font-weight:400}
+.stage-note{margin-top:18px;padding-top:14px;border-top:1px solid #ECECE8;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.stage-note strong{color:var(--ink)}
+
 .tag{background:var(--tag);padding:14px 16px;border-radius:1px;max-width:40em;position:relative}
 .tag::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 8px 8px;border-color:transparent transparent var(--ground) var(--tag-fold)}
 table{border-collapse:collapse;font-size:.92rem;margin:6px 0 16px;max-width:44em;width:100%}
 td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;background:var(--paper)}
 th{background:#E6E6E2;font-weight:600;white-space:nowrap}
-.fig{margin:18px 0 10px;max-width:720px}
-.fig svg{width:100%;height:auto;display:block}
-.cap{font-size:.85rem;color:var(--muted);margin:6px 0 0}
 .code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--paper);border:1px solid var(--line);padding:1px 5px;border-radius:3px}
 footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:600px){.stage{padding:18px}.cand-wrap{padding-left:0}}
 </style>
 </head>
 <body>
@@ -46,9 +72,41 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <h1>はゆま</h1>
 <p class="sub">ライブ変換と予測変換を掛け合わせた、静かな日本語入力。</p>
 <nav>
-<a href="#about">紹介</a><a href="#arch">仕組み</a><a href="#look">見た目</a><a href="#dict">辞書と学習</a><a href="#layout">配列との連携</a><a href="#repo">公開について</a>
+<a href="#model">模型</a><a href="#about">紹介</a><a href="#arch">仕組み</a><a href="#look">見た目</a><a href="#dict">辞書と学習</a><a href="#layout">配列との連携</a><a href="#repo">公開について</a>
 </nav>
 </header>
+
+<section id="model" style="border-top:none;padding-top:8px">
+<div class="stage" aria-label="はゆまの入力画面の模型">
+  <div class="stage-bar">
+    <div class="modes" role="tablist" aria-label="状態の切り替え">
+      <button type="button" class="on" data-s="0">1. 打鍵中（軽＋予測）</button>
+      <button type="button" class="off" data-s="1">2. 停止 700ms（重）</button>
+      <button type="button" class="off" data-s="2">3. 候補を選ぶ（箱とランプ）</button>
+    </div>
+    <div class="stage-meta">
+      <span id="st-engine">軽量変換＋予測</span>
+      <span class="badge-mode">あ</span>
+    </div>
+  </div>
+
+  <div class="editor">
+    <span class="ctx" id="st-ctx">机の上に置かれた</span><span class="comp" id="st-comp">静かな箱</span><span class="caret"></span><span class="ghost" id="st-ghost">の前面でランプが灯る</span>
+  </div>
+
+  <div class="cand-wrap">
+    <div class="cand-box" id="st-box">
+      <div class="lamps" id="st-lamps"></div>
+      <div id="st-cands"></div>
+    </div>
+  </div>
+
+  <div class="stage-note">
+    <span id="st-desc"><strong>打鍵中</strong>：軽量変換でライブに追従しながら、続きの予測を付箋の影字で並走させる。</span>
+    <span>クリックで状態・候補を切り替え</span>
+  </div>
+</div>
+</section>
 
 <section id="about">
 <h2>紹介</h2>
@@ -68,72 +126,17 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <li><strong>打鍵中（軽）</strong>：辞書と格子、および軽量モデルで遅延なく追従します。</li>
 <li><strong>打鍵が止まった間（重）</strong>：入力が 700ms 止まると、ローカルで動く重量神経モデル（<span class="code">llama-server</span> 経由）へ文脈を渡し、必要なときだけ変換を差し替えます。</li>
 </ul>
-<div class="fig">
-<svg viewBox="0 0 720 156" role="img" aria-label="はゆまの変換の流れ：打鍵から軽量変換・予測統合・待機時の重量神経変換へ">
-  <rect x="8" y="34" width="128" height="84" rx="4" fill="#FAFAF8" stroke="#D6D6D2"/>
-  <text x="72" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#222">打鍵（TSF）</text>
-  <text x="72" y="92" text-anchor="middle" font-size="11.5" fill="#666">名前付きパイプ</text>
-
-  <line x1="136" y1="76" x2="176" y2="76" stroke="#8f8f8f" stroke-width="1.4"/>
-  <polygon points="176,76 168,72 168,80" fill="#8f8f8f"/>
-
-  <rect x="178" y="14" width="210" height="54" rx="4" fill="#E8E8E8" stroke="#D6D6D2"/>
-  <text x="283" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">打鍵中：軽量ライブ変換</text>
-  <text x="283" y="56" text-anchor="middle" font-size="11.5" fill="#555">辞書・格子 / 軽量モデル</text>
-
-  <rect x="178" y="84" width="210" height="54" rx="4" fill="#F4EDCB" stroke="#D6D6D2"/>
-  <text x="283" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">予測変換・学習の統合</text>
-  <text x="283" y="126" text-anchor="middle" font-size="11.5" fill="#555">fusion / pred / 文脈リランク</text>
-
-  <line x1="388" y1="41" x2="438" y2="62" stroke="#8f8f8f" stroke-width="1.4"/>
-  <line x1="388" y1="111" x2="438" y2="90" stroke="#8f8f8f" stroke-width="1.4"/>
-
-  <rect x="440" y="34" width="268" height="84" rx="4" fill="#FAFAF8" stroke="#08706f" stroke-width="1.5"/>
-  <text x="574" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#222">停止 700ms：重量神経変換</text>
-  <text x="574" y="88" text-anchor="middle" font-size="11.5" fill="#666">ローカル llama-server（127.0.0.1）</text>
-  <text x="574" y="105" text-anchor="middle" font-size="11" fill="#08706f">文脈と訂正ペアを保持し、必要時のみ差し替え</text>
-</svg>
-<p class="cap">変換と予測の流れ。ネットワーク通信は行わず、推論はすべてローカルで完結します。</p>
-</div>
 </section>
 
 <section id="look">
 <h2>見た目</h2>
-<p>はゆまは、画面の中の部品ではなく、机の上に置かれた一台の箱として設計しています。90年代の PC-98 の筐体のような静かな灰色を土台にし、枠線・番号・影・ダークモード・アニメーションを持ちません。</p>
+<p>はゆまは、画面の中の部品ではなく、机の上に置かれた一台の箱として設計しています。80年代の PC-98 の筐体のような静かな灰色を土台にし、枠線・番号・影・ダークモード・アニメーションを持ちません。</p>
 <ul>
 <li><strong>箱とランプ</strong>：背景は純粋な灰色（<span class="code">#E8E8E8</span>）、角は機器の縁のようにわずかな 4px。ページメーターのランプは現在地だけが白く灯り、消えている物は背景より少し深い穴として沈みます。</li>
-<li><strong>強調は字の太さで</strong>：色を変えず、選ばれた候補だけを太字にします。有彩色は警告の濃い青緑（<span class="code">#08706f</span>）一色のみです。</li>
+<li><strong>強調は字の太さで</strong>：色を変えず、選ばれた候補だけを太字にし、左端に薄い灰色の印（<span class="code">#8A8A8A</span>）を添えます。有彩色は警告の濃い青緑（<span class="code">#08706f</span>）一色のみです。</li>
 <li><strong>影字の付箋</strong>：確定前の予測を示す影字の下には、淡いクリーム色（<span class="code">#F4EDCB</span>）の札を敷き、右下だけ 6px の裏捲れ（<span class="code">#E4DBB0</span>）を置いています。</li>
 <li><strong>最小のモード</strong>：入力モードは <span class="code">あ</span> と <span class="code">A</span> の二つだけです。</li>
 </ul>
-<div class="fig">
-<svg viewBox="0 0 720 140" role="img" aria-label="はゆまの候補窓・ページランプ・影字付箋の配色見本">
-  <rect x="8" y="10" width="230" height="118" rx="4" fill="#E8E8E8"/>
-  <rect x="20" y="10" width="5" height="10" rx="2" fill="#ffffff" stroke="#b4b4b4" stroke-width="0.8"/>
-  <rect x="29" y="10" width="5" height="10" rx="2" fill="#a9a9a9" stroke="#8f8f8f" stroke-width="0.8"/>
-  <rect x="38" y="10" width="5" height="10" rx="2" fill="#a9a9a9" stroke="#8f8f8f" stroke-width="0.8"/>
-  <rect x="14" y="31" width="3" height="18" fill="#08706f" opacity="0.65"/>
-  <text x="26" y="45" font-size="14" font-weight="700" fill="#222">静かな日本語入力</text>
-  <text x="26" y="72" font-size="14" font-weight="400" fill="#666">静かな日本語入力を</text>
-  <text x="26" y="99" font-size="14" font-weight="400" fill="#666">静かな日本語入力の</text>
-
-  <text x="276" y="42" font-size="12" fill="#666">影字の付箋</text>
-  <path d="M276 54 H448 V84 L442 90 H276 Z" fill="#F4EDCB"/>
-  <polygon points="442,84 448,84 442,90" fill="#E4DBB0"/>
-  <text x="288" y="77" font-size="14" fill="#555">が存在することを示す</text>
-
-  <text x="488" y="42" font-size="12" fill="#666">配色</text>
-  <rect x="488" y="54" width="22" height="22" rx="2" fill="#E8E8E8" stroke="#D6D6D2"/>
-  <text x="518" y="70" font-size="12" fill="#444">#E8E8E8 箱</text>
-  <rect x="488" y="84" width="22" height="22" rx="2" fill="#08706f"/>
-  <text x="518" y="100" font-size="12" fill="#444">#08706f 警告・印</text>
-  <rect x="614" y="54" width="22" height="22" rx="2" fill="#F4EDCB" stroke="#D6D6D2"/>
-  <text x="644" y="70" font-size="12" fill="#444">#F4EDCB 札</text>
-  <rect x="614" y="84" width="22" height="22" rx="2" fill="#ffffff" stroke="#b4b4b4"/>
-  <text x="644" y="100" font-size="12" fill="#444">#FFFFFF 灯</text>
-</svg>
-<p class="cap">候補窓（左）、影字の付箋（中央）、および基準色（右）。番号や枠線は置きません。</p>
-</div>
 </section>
 
 <section id="dict">
@@ -144,7 +147,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section id="layout">
 <h2>配列との連携</h2>
-<p>物理配列、論理配列、そして IME は一体です。はゆまは、34〜35 キーの左右分割キーボードと親指シフト系のかな配列である <a href="https://natsunoojoosan.github.io/nishiki/">等流果配列</a> との連携を前提に調整しています。</p>
+<p>物理配列、論理配列、そして IME は一体です。はゆまは、左右分割の 34 キーキーボードと親指シフト系のかな配列である <a href="https://natsunoojoosan.github.io/nishiki/">等流果配列</a> との連携を前提に調整しています。</p>
 <ul>
 <li>数字列を持たない小型キーボードを前提に、候補選択に数字キーを使いません。</li>
 <li>句点での自動確定や 1 モーラ単位の後退など、手を止めずに書き続けるための挙動を揃えています。</li>
@@ -171,5 +174,79 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 はゆま（hayuma-ime）　2026年12月　MIT License
 </footer>
 </div>
+
+<script>
+const STATES = [
+  {
+    engine: "軽量変換＋予測（打鍵中）",
+    ctx: "机の上に置かれた",
+    comp: "静かな箱",
+    ghost: "の前面でランプが灯る",
+    lamps: [1, 0, 0],
+    sel: 0,
+    cands: [
+      ["静かな箱", "ライブ"],
+      ["静かな箱の前面でランプが灯る", "予測"],
+      ["静かなはこ", "かな"]
+    ],
+    desc: "<strong>打鍵中</strong>：軽量変換でライブに追従しながら、続きの予測を付箋の影字で並走させる。"
+  },
+  {
+    engine: "重量神経変換（停止 700ms）",
+    ctx: "文章の文脈を読んで",
+    comp: "適切な漢字に直す",
+    ghost: "ことができる",
+    lamps: [1, 0, 0],
+    sel: 0,
+    cands: [
+      ["適切な漢字に直す", ""],
+      ["適切な感じに直す", ""],
+      ["適切な幹事に直す", ""]
+    ],
+    desc: "<strong>停止 700ms</strong>：打鍵が止まるとローカルの重量神経モデルへ文脈を渡し、必要なときだけ静かに差し替える。"
+  },
+  {
+    engine: "候補窓（番号なし・太字強調）",
+    ctx: "見た目はグレー、気持ちは",
+    comp: "ベージュの箱",
+    ghost: "",
+    lamps: [0, 1, 0, 0],
+    sel: 1,
+    cands: [
+      ["ベージュの箱", ""],
+      ["べーじゅの箱", ""],
+      ["ベージュの函", ""],
+      ["ベージュの匣", ""]
+    ],
+    desc: "<strong>箱とランプ</strong>：枠線も番号も置かない。現在ページだけが白く灯り、選ばれた候補だけを太字にする。"
+  }
+];
+let cur = 0;
+function render(idx, selOverride) {
+  cur = idx;
+  const s = STATES[idx];
+  const sel = selOverride != null ? selOverride : s.sel;
+  document.querySelectorAll(".modes button").forEach((b, i) => b.className = i === idx ? "on" : "off");
+  document.getElementById("st-engine").textContent = s.engine;
+  document.getElementById("st-ctx").textContent = s.ctx;
+  document.getElementById("st-comp").textContent = s.cands[sel][0];
+  const g = document.getElementById("st-ghost");
+  g.textContent = s.ghost;
+  g.style.display = s.ghost ? "inline-block" : "none";
+  document.getElementById("st-lamps").innerHTML = s.lamps.map(v => `<span class="lamp${v ? " lit" : ""}"></span>`).join("");
+  const box = document.getElementById("st-cands");
+  box.innerHTML = s.cands.map((c, i) =>
+    `<div class="cand-row${i === sel ? " sel" : ""}" data-i="${i}"><span>${c[0]}</span></div>`
+  ).join("");
+  box.querySelectorAll(".cand-row").forEach(el => {
+    el.onclick = () => render(cur, Number(el.dataset.i));
+  });
+  document.getElementById("st-desc").innerHTML = s.desc;
+}
+document.querySelectorAll(".modes button").forEach(b => {
+  b.onclick = () => render(Number(b.dataset.s));
+});
+render(0);
+</script>
 </body>
 </html>
